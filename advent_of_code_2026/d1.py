@@ -26,13 +26,13 @@ print(f"Product: {sorted_tuple[-1][1]* sorted_tuple[-2][1]* sorted_tuple[-3][1]}
 
 # claude output
 
-from collections import Counter
-from math import prod
+# from collections import Counter
+# from math import prod
 
-counts = Counter(int(x) for x in data.split())
-top3 = [num for num, _ in counts.most_common(3)]
-print("Three most common:", top3)
-print("Product:", prod(top3))
+# counts = Counter(int(x) for x in data.split())
+# top3 = [num for num, _ in counts.most_common(3)]
+# print("Three most common:", top3)
+# print("Product:", prod(top3))
 # 281965740
 
 # print("Three most common: ", top_3_stack)
@@ -41,3 +41,7 @@ print("Product:", prod(top3))
 # wtf, why did wasn't my correct answer accepted before
 
 # part 2
+
+# just resuing the old sorted tuple
+print(sorted_tuple[0][1], sorted_tuple[1][1], sorted_tuple[2][1])
+print(f"Product: {sorted_tuple[0][1]* sorted_tuple[1][1]* sorted_tuple[2][1]}")
