@@ -3,6 +3,9 @@
 import math
 from dotenv import load_dotenv
 from aocd import get_data
+from time import perf_counter
+
+start = perf_counter()
 
 load_dotenv()
 
@@ -157,17 +160,17 @@ def get_third_fourth_corner(xc,xd,yc,yd):
     y4 = yc - xd
     return x3, y3, x4, y4
 
-x1, y1 = 0,1
-x2,y2 = 4,3
-xc , yc = find_midpoint(x1,y1,x2,y2)
-xd, yd = find_half_diagonal(x1,x2,y1,y2)
-x3,y3,x4,y4 = get_third_fourth_corner(xc,xd,yc,yd)
-print("new_coords")
-print(x1,y1,x2,y2,x3,y3,x4,y4)
+# x1, y1 = 0,1
+# x2,y2 = 4,3
+# xc , yc = find_midpoint(x1,y1,x2,y2)
+# xd, yd = find_half_diagonal(x1,x2,y1,y2)
+# x3,y3,x4,y4 = get_third_fourth_corner(xc,xd,yc,yd)
+# print("new_coords")
+# print(x1,y1,x2,y2,x3,y3,x4,y4)
 
-total_squares = 0
+# total_squares = 0
 
-total_count = 0
+# total_count = 0
 
 # def find_squares(forest_matrix):
 #     global total_squares
@@ -280,25 +283,30 @@ def find_squares(forest_matrix):
 
 
 find_squares(forest_matrix)
-print(total_squares)
+
+end = perf_counter()
+
+print(f"Total time: {end - start}")
+
+# print(total_squares)
 
 
 
 
-def length_of_side(x1,y1,x2,y2):
-    length = math.sqrt(((y2-y1) * (y2-y1)) + ((x2-x1) * (x2-x1) ))
-    return length
+# def length_of_side(x1,y1,x2,y2):
+#     length = math.sqrt(((y2-y1) * (y2-y1)) + ((x2-x1) * (x2-x1) ))
+#     return length
 
-def length_of_diagonal(length):
-    return math.sqrt(length*length + length*length)
+# def length_of_diagonal(length):
+#     return math.sqrt(length*length + length*length)
 
-def ratio_diagonal_to_side(diang_length, length):
-    return diang_length / length
+# def ratio_diagonal_to_side(diang_length, length):
+#     return diang_length / length
 
-def find_new_vertex(xc,yc, ratio, x2,y2):
-    newx = xc + ratio * (x2 - xc)
-    newy = yc + ratio * (y2 - yc)
-    return newx, newy
+# def find_new_vertex(xc,yc, ratio, x2,y2):
+#     newx = xc + ratio * (x2 - xc)
+#     newy = yc + ratio * (y2 - yc)
+#     return newx, newy
 
 
 
